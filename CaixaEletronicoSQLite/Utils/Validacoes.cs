@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace CaixaEletronicoSQLite.Utils
+﻿namespace CaixaEletronicoSQLite.Utils
 {
     public class Validacoes
     {
@@ -15,7 +11,6 @@ namespace CaixaEletronicoSQLite.Utils
                 );
             }
 
-
             foreach (char caractere in nome)
             {
                 if (char.IsDigit(caractere))
@@ -25,18 +20,25 @@ namespace CaixaEletronicoSQLite.Utils
                     );
                 }
 
-
                 if (!char.IsLetter(caractere) &&
-                   caractere != ' ' &&
-                   caractere != '\'' &&
-                   caractere != '-')
+                    caractere != ' ' &&
+                    caractere != '\'' &&
+                    caractere != '-')
                 {
                     throw new Exception(
                         "O nome contém caracteres inválidos."
                     );
                 }
             }
+
+            if (!nome.Any(char.IsLetter))
+            {
+                throw new Exception(
+                    "O nome deve conter pelo menos uma letra."
+                );
+            }
         }
+
 
         public static string NormalizarNome(string nome)
         {
